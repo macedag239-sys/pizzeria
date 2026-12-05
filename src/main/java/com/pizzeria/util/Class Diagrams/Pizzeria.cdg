@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="Pizzeria">
+  <ClassDiagramComponents>
+    <Class name="Usuario" package="" visibility="public" xPosition="308.0" yPosition="29.0">
+      <Fields>
+        <Field name="idUsuario" type="int" visibility="private"/>
+        <Field name="nombreUsuario" type="String" visibility="private"/>
+        <Field name="rol" type="String" visibility="private"/>
+        <Field name="contra" type="String" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="iniciarSesion" returnType="boolean" visibility="public"/>
+        <Method name="cerrarSesion" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Cliente" package="" visibility="public" xPosition="52.0" yPosition="62.0">
+      <Fields>
+        <Field name="idCliente" type="int" visibility="private"/>
+        <Field name="nombre" type="String" visibility="private"/>
+        <Field name="telefono" type="String" visibility="private"/>
+        <Field name="direccion" type="String" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="realizarPedido" returnType="void" visibility="public"/>
+        <Method name="consultaPedidos" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Empleado" package="" visibility="public" xPosition="563.0" yPosition="81.0">
+      <Fields>
+        <Field name="idEmpleado" type="int" visibility="private"/>
+        <Field name="nombre" type="String" visibility="private"/>
+        <Field name="puesto" type="String" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="gestionarPedido" returnType="void" visibility="public"/>
+        <Method name="actualizarEstado" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Pedido" package="" visibility="public" xPosition="322.0" yPosition="246.0">
+      <Fields>
+        <Field name="idPedido" type="int" visibility="private"/>
+        <Field name="fecha" type="Date" visibility="private"/>
+        <Field name="total" type="double" visibility="private"/>
+        <Field name="estado" type="String" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="crearPedido" returnType="void" visibility="public"/>
+        <Method name="calcularTotal" returnType="double" visibility="public"/>
+        <Method name="actualizarEstado" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Producto" package="" visibility="public" xPosition="576.0" yPosition="474.0">
+      <Fields>
+        <Field name="idProducto" type="int" visibility="private"/>
+        <Field name="nombre" type="String" visibility="private"/>
+        <Field name="tamano" type="String" visibility="private"/>
+        <Field name="precio" type="double" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="consultarProducto" returnType="void" visibility="public"/>
+        <Method name="actualizarPrecio" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Pago" package="" visibility="public" xPosition="77.0" yPosition="318.0">
+      <Fields>
+        <Field name="idPago" type="int" visibility="private"/>
+        <Field name="metodoPago" type="String" visibility="private"/>
+        <Field name="importe" type="double" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="registrarPago" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="DetallePedido" package="" visibility="public" xPosition="575.0" yPosition="275.0">
+      <Fields>
+        <Field name="idDetalle" type="int" visibility="private"/>
+        <Field name="cantidad" type="int" visibility="private"/>
+        <Field name="subtotal" type="double" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="calcularSubtotal" returnType="double" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="Inventario" package="" visibility="public" xPosition="322.0" yPosition="493.0">
+      <Fields>
+        <Field name="idInventario" type="int" visibility="private"/>
+        <Field name="ingrediente" type="String" visibility="private"/>
+        <Field name="cantidad" type="double" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="consultarExistencias" returnType="double" visibility="public"/>
+        <Method name="actualizarInventario" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <HasRelation name="." source="Empleado" target="Pedido" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
+    <HasRelation name="." source="Pedido" target="DetallePedido" type="Composition" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <HasRelation name="." source="DetallePedido" target="Producto" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
+    <HasRelation name="." source="Cliente" target="Pedido" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
+    <HasRelation name="." source="Pedido" target="Pago" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <IsRelation name="is" source="Cliente" target="Usuario"/>
+    <HasRelation name="." source="Producto" target="Inventario" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
+    <IsRelation name="is" source="Empleado" target="Usuario"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
